@@ -2,7 +2,8 @@ name: Daily AEC prompt monitor
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 8 * * *"
+    # 06:00 UTC = 09:00 Europe/Moscow (UTC+3, без перехода на летнее время)
+    - cron: "0 6 * * *"
 permissions:
   contents: write
 jobs:
@@ -32,6 +33,11 @@ jobs:
           OPENAI_API_KEY: ${{ vars.OPENAI_API_ENABLED == 'true' && secrets.OPENAI_API_KEY || '' }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: python -m src.monitor
+      - name: Run discovery
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m src.discovery
       - name: Save persistent registry
         if: always()
         run: |
@@ -48,6 +54,6 @@ jobs:
         if: always()
         with:
           name: aec-monitor-report-${{ github.run_number }}
-          path: reports/latest.md
+          path: reports/*.md
           if-no-files-found: warn
           retention-days: 90

@@ -1,0 +1,16 @@
+# Расширяемый поиск новых инструментов. Добавляйте строки в github_queries.
+lookback_days: 30
+web_lookback_days: 3
+min_stars: 1
+per_query: 10
+max_queries: 20
+github_queries:
+  - '"SKILL.md" construction'
+  - 'construction drawing review AI'
+  - 'BIM IFC model checking LLM'
+  - 'building code compliance checking AI'
+  - 'MCP server BIM'
+  - 'MCP server AutoCAD'
+  - 'quantity takeoff AI construction'
+  - 'PDF drawing extraction OCR construction'
+  - 'AEC prompts LLM'
